@@ -427,9 +427,6 @@ class tqdm(Comparable):
         h, m = divmod(mins, 60)
         if h:
             return f'{sign}{h:d}:{m:02d}:{s:02d}'
-        # Show sub-second precision for very short intervals
-        if not mins and abs_t < 1:
-            return f'{sign}00:{abs_t:05.2f}'
         return f'{sign}{m:02d}:{s:02d}'
 
     @staticmethod
