@@ -1,0 +1,50 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: tqdm/tqdm
+- Local repo: /tmp/bugbash_feature-tqdm-subsecond_interval_format-logic_algorithm-bd5754ad_goldeneye_b7n9htr2/repo  (read & edit files here)
+- Docker container: bugbash-d01d6dd8  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Time display broken after upgrade to latest version
+
+Hi, I just upgraded tqdm to the latest version and I'm seeing a weird issue with how time is displayed in the progress bar.
+
+When my task starts (before any iterations have completed), the elapsed time shows as `00:00.00` instead of the normal `00:00`. It's like there are extra decimal places tacked on to the end. This also seems to affect the remaining time estimate — at the very beginning it looks garbled with extra characters.
+
+I noticed this because I have a script that parses the tqdm output and extracts the elapsed time, and now my regex pattern doesn't match anymore because the format changed. Previously elapsed time was always in `MM:SS` or `H:MM:SS` format, but now at the start of the bar it seems to use some different format with a decimal point.
+
+I'm running Python 3.8 on Ubuntu 20.04. I upgraded from tqdm 4.66 to the latest 4.67.x. Nothing else changed in my environment.
+
+Maybe this is a Python version thing? Or maybe some dependency changed how time formatting works? I tried setting different `bar_format` options but the issue persists — it seems to be in the underlying time display, not the bar template.
+
+This is a minor cosmetic issue but it breaks my downstream parsing. The progress bar itself still works fine, just the time readout looks different at the start.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-d01d6dd8 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-tqdm-subsecond_interval_format-logic_algorithm-bd5754ad_goldeneye_b7n9htr2/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-d01d6dd8 bash -c "cd /repo && python3 -m pytest tests/tests_tqdm.py::test_bar_format tests/tests_tqdm.py::test_custom_format tests/tests_tqdm.py::test_disabled_repr tests/tests_tqdm.py::test_disabled_reset tests/tests_tqdm.py::test_disabled_unpause tests/tests_tqdm.py::test_dynamic_min_iters tests/tests_tqdm.py::test_format_interval tests/tests_tqdm.py::test_min_interval tests/tests_tqdm.py::test_repr tests/tests_tqdm.py::test_smoothed_dynamic_min_iters tests/tests_tqdm.py::test_smoothed_dynamic_min_iters_with_min_interval -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-tqdm-subsecond_interval_format-logic_algorithm-bd5754ad_goldeneye_b7n9htr2/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-tqdm-subsecond_interval_format-logic_algorithm-bd5754ad_goldeneye_b7n9htr2/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-d01d6dd8 bash -c "cd /repo && python3 -m pytest tests/tests_tqdm.py::test_bar_format tests/tests_tqdm.py::test_custom_format tests/tests_tqdm.py::test_disabled_repr tests/tests_tqdm.py::test_disabled_reset tests/tests_tqdm.py::test_disabled_unpause tests/tests_tqdm.py::test_dynamic_min_iters tests/tests_tqdm.py::test_format_interval tests/tests_tqdm.py::test_min_interval tests/tests_tqdm.py::test_repr tests/tests_tqdm.py::test_smoothed_dynamic_min_iters tests/tests_tqdm.py::test_smoothed_dynamic_min_iters_with_min_interval -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-tqdm-subsecond_interval_format-logic_algorithm-bd5754ad_goldeneye_b7n9htr2/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
